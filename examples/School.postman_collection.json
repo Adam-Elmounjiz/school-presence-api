@@ -1,0 +1,179 @@
+{
+    "info": {
+        "name": "School Presence API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://127.0.0.1:5000"
+        }
+    ],
+    "item": [
+        {
+            "name": "1 - Create school",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/school",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "school"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"name\": \"EPSI Paris\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "name": "2 - Get school",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{base_url}}/school/1",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "school",
+                        "1"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "3 - Create student",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/school/1/student",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "school",
+                        "1",
+                        "student"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"firstname\": \"Adam\",\n  \"lastname\": \"Elmounjiz\",\n  \"schedule\": [\n    {\n      \"day\": \"monday\",\n      \"arrival\": \"08:30\",\n      \"departure\": \"17:00\"\n    },\n    {\n      \"day\": \"tuesday\",\n      \"arrival\": \"09:00\",\n      \"departure\": \"18:00\"\n    },\n    {\n      \"day\": \"wednesday\",\n      \"arrival\": \"08:30\",\n      \"departure\": \"12:00\"\n    },\n    {\n      \"day\": \"thursday\",\n      \"arrival\": \"08:30\",\n      \"departure\": \"17:00\"\n    },\n    {\n      \"day\": \"friday\",\n      \"arrival\": \"08:30\",\n      \"departure\": \"16:00\"\n    },\n    {\n      \"day\": \"saturday\",\n      \"arrival\": null,\n      \"departure\": null\n    },\n    {\n      \"day\": \"sunday\",\n      \"arrival\": null,\n      \"departure\": null\n    }\n  ]\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "name": "4 - Students in",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{base_url}}/school/1/in",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "school",
+                        "1",
+                        "in"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "5 - Students out",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{base_url}}/school/1/out",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "school",
+                        "1",
+                        "out"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "6 - Error 404 unknown school",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{base_url}}/school/999/in",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "school",
+                        "999",
+                        "in"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "7 - Error 400 missing schedule",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/school/1/student",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "school",
+                        "1",
+                        "student"
+                    ]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"firstname\": \"Adam\",\n  \"lastname\": \"Elmounjiz\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}
